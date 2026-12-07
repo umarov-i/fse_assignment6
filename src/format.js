@@ -1,4 +1,4 @@
-const MS_PER_HOUR = 3600000;
+import { MS_PER_HOUR } from "./policy";
 
 export function elapsedHours(createdAt, nowText) {
   const created = new Date(createdAt);
