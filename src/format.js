@@ -1,12 +1,18 @@
-export function hoursSince(createdAt, nowText) {
-  const then = new Date(createdAt);
+const MS_PER_HOUR = 3600000;
+
+export function elapsedHours(createdAt, nowText) {
+  const created = new Date(createdAt);
   const now = new Date(nowText);
 
-  if (Number.isNaN(then.getTime()) || Number.isNaN(now.getTime())) {
+  if (Number.isNaN(created.getTime()) || Number.isNaN(now.getTime())) {
     return Number.NaN;
   }
 
-  return Math.max(0, Math.floor((now.getTime() - then.getTime()) / 3600000));
+  return (now.getTime() - created.getTime()) / MS_PER_HOUR;
+}
+
+export function hoursSince(createdAt, nowText) {
+  return Math.max(0, Math.floor(elapsedHours(createdAt, nowText)));
 }
 
 export function formatAge(hours) {
