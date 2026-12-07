@@ -1,4 +1,4 @@
-import { MS_PER_HOUR } from "./policy";
+import { MS_PER_HOUR } from "./policy.js";
 
 export function elapsedHours(createdAt, nowText) {
   const created = new Date(createdAt);
